@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление проектами - ОАЗ</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- НАВИГАЦИЯ -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-water" style="color: #A0CDFF;"></i> ОА<span>З</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="donate.html">Благотворительность</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="catalog.html">Новости и пожертвования</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav" id="authNav">
+                    <!-- Заполняется через JavaScript -->
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- УПРАВЛЕНИЕ ПРОЕКТАМИ -->
+    <section class="manage-section">
+        <div class="container">
+            <!-- Заголовок -->
+            <div class="manage-header">
+                <h2 class="manage-title">
+                    <i class="fas fa-arrow-left" onclick="history.back()" style="cursor: pointer; margin-right: 15px;"></i>
+                    Проекты для благотворительности
+                </h2>
+                <button class="btn-add" onclick="openProjectModal()">
+                    <i class="fas fa-plus"></i> Добавить
+                </button>
+            </div>
+            
+            <!-- Список проектов -->
+            <div id="manageList">
+                <!-- Карточки загружаются через JavaScript -->
+                <div class="manage-card">
+                    <div class="manage-card-info">
+                        <h4>Ежегодная очистка океана</h4>
+                        <p>Проект по очистке океана - 2500 руб.</p>
+                    </div>
+                    <div class="manage-card-actions">
+                        <button class="btn-edit" onclick="editProject(1)">Ред</button>
+                        <button class="btn-delete" onclick="deleteProject(1)">Удалить</button>
+                    </div>
+                </div>
+                <div class="manage-card">
+                    <div class="manage-card-info">
+                        <h4>Спасение морских животных</h4>
+                        <p>Реабилитация животных - 3000 руб.</p>
+                    </div>
+                    <div class="manage-card-actions">
+                        <button class="btn-edit" onclick="editProject(2)">Ред</button>
+                        <button class="btn-delete" onclick="deleteProject(2)">Удалить</button>
+                    </div>
+                </div>
+                
+                <!-- Кнопка добавления -->
+                <div class="manage-card" style="justify-content: center; background-color: #E8F4FF; cursor: pointer;" onclick="openProjectModal()">
+                    <i class="fas fa-plus" style="font-size: 2rem; color: #A0CDFF;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Модальное окно добавления/редактирования -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal">
+            <h3 class="modal-title" id="modalTitle">Добавить проект</h3>
+            <form class="modal-form" id="projectForm" onsubmit="saveProject(event)">
+                <input type="hidden" id="projectId">
+                <div class="form-group">
+                    <label>Название проекта</label>
+                    <input type="text" id="projectName" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="projectDesc" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Сумма пожертвования (руб)</label>
+                    <input type="number" id="projectAmount" required min="1">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-cancel" onclick="closeProjectModal()">Отмена</button>
+                    <button type="submit" class="btn-save">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Инициализация управления проектами
+        document.addEventListener('DOMContentLoaded', initProjectsManage);
+    </script>
+</body>
+</html>
